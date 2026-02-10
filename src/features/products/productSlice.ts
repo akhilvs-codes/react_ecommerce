@@ -23,7 +23,9 @@ const productsSlice=createSlice({
             if(action.payload==="all"){
                 state.filtered=state.items
             }else{
-                state.filtered=state.items.filter(item=>item.category===action.payload)
+                console.log(action.payload);
+                
+                state.filtered=state.items.filter(item=>action.payload.includes(item.category))
             }
         }
     },

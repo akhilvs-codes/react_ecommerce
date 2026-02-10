@@ -1,13 +1,17 @@
-import { useState } from 'react'
 import './App.css'
+import ProductsPage from './features/products/ProductsPage'
+import { Routes, Route, BrowserRouter } from 'react-router-dom'
+  function App() {
 
-function App() {
-
-  return (
-    <>
-    
-    </>
-  )
-}
+    return (
+      <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<ProductsPage />} />
+        </Routes>
+      </BrowserRouter>
+      </>
+    )
+  }
 
 export default App
