@@ -2,7 +2,9 @@ import { useDispatch, useSelector } from "react-redux"
 import { fetchProducts, filerByCategory } from "./productSlice"
 import { use, useEffect, useState } from "react"
 import type { AppDispatch, RootState } from "../../app/store"
-import { addToCart } from "../cart/cartSlice"
+import { addToCart, removeFromCart } from "../cart/cartSlice"
+import ProductsCart from "../../components/ProductCart"
+
 
 
 
@@ -36,19 +38,31 @@ const ProductsPage = () => {
         setFilteredCategories(updatedCategories)
         dispatch(filerByCategory(updatedCategories))
 
-        
+
     }
-    const clearFilter=()=>{
+    const clearFilter = () => {
         setFilteredCategories([])
         dispatch(filerByCategory("all"))
     }
+
+
+
+
+        if (status == "loading") {
+            return <p className="text-center text-gray-500 mt-10">Loading...</p>
+        }   else if (status == "failed") {   
+            return <p className="text-center text-gray-500 mt-10">Something went wrong.</p>   
+        }
+
     return (
+      
+
         <>
 
-            <div className="p-4 ml-6 ">
+            <div className=" ">
                 <h1 className="text-2xl font-bold">Products</h1>
 
-                <div className="flex items-center justify-between mt-6 mb-3">
+                <div className="flex items-center justify-between mt-6 mb-3 ">
                     <h2 className="text-lg font-semibold">Filters</h2>
                     {filteredCategories.length > 0 && (
                         <button
@@ -59,7 +73,7 @@ const ProductsPage = () => {
                         </button>
                     )}
                 </div>
-                <div className="flex  gap-2 mb-4">
+                <div className="flex  gap-2 mb-4 ">
                     {filteredCategories.map((cat) => (
                         <span key={cat} className="text-xs px-3 py-1 rounded-full bg-gray-200">
                             {cat}
@@ -73,7 +87,7 @@ const ProductsPage = () => {
                             {categories.map((cat) => (
                                 <label key={cat} className="flex items-center gap-2 cursor-pointer" >
                                     <input
-                                        type="checkbox" 
+                                        type="checkbox"
                                         value={cat}
                                         onChange={changeCategory} checked={filteredCategories.includes(cat)}
                                         className="accent-black"
@@ -88,28 +102,9 @@ const ProductsPage = () => {
 
                     <div className=" grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 text-center">
                         {filtered.map(product => (
-                            <div
-                                key={product.id}
-                                className="border rounded-lg p-6 shadow flex flex-col border-gray-200  bg-gray-50 hover:bg-gray-100 duration-100"
-                            >
-                                <img
-                                    src={product.image}
-                                    className="h-40 mx-auto object-contain"
-                                />
 
-                                <h3 className="text-sm font-semibold mt-2">
-                                    {product.title}
-                                </h3>
+                            <ProductsCart key={product.id} product={product} />
 
-                                <p className="font-bold mt-1">${product.price}</p>
-
-                                <button
-                                    onClick={() => dispatch(addToCart(product))}
-                                    className="mt-auto w-full text-white py-1 rounded"
-                                >
-                                    Add to Cart
-                                </button>
-                            </div>
                         ))}
                     </div>
                 </div>
