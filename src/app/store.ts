@@ -2,14 +2,18 @@ import { combineReducers } from "redux"
 
 
 import productReducer from "../features/products/productSlice"
+import cartReducer from "../features/cart/cartSlice"
 import { configureStore } from "@reduxjs/toolkit"
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage"
+import walletReducer from "../features/wallet/walletSlice"
 
 
 
 const rootReducer=combineReducers({
     product:productReducer,
+    cart:cartReducer,
+    wallet:walletReducer,
 })
 
 
