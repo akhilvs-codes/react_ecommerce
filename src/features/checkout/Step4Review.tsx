@@ -1,37 +1,62 @@
-import { useDispatch, useSelector } from "react-redux";
-import { deductMoney } from "../wallet/walletSlice";
+import { useSelector } from "react-redux";
 import type { RootState } from "../../app/store";
+import type { FormData } from "./CheckoutPage";
 
-const Step4Review = ({ formData, back }) => {
-  const dispatch = useDispatch();
+const Step4Review = ({ formData, back }:{formData:FormData,back:()=>void}) => {
+
 
   const cart = useSelector((state: RootState) => state.cart.items);
+  const wallet = useSelector((state: RootState) => state.wallet.balance);
+
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
-  const placeOrder = () => {
-    dispatch(deductMoney(total));
-    alert("Order placed!");
-  };
+
 
   return (
-    <div>
-      <h2 className="font-bold mb-2">Review</h2>
+    <div className="w-1/2  bg-white border-2   border-gray-200 rounded-xl p-6 shadow">
 
-      <p>Name: {formData.name}</p>
-      <p>Email: {formData.email}</p>
-      <p>Delivery: {formData.deliveryAddress}</p>
-      <p>Billing: {formData.billingAddress}</p>
+      <h2 className="text-xl font-semibold mb-4">Review Order</h2>
 
-      <h3 className="mt-4 font-bold">Total: ${total}</h3>
+      <div className="space-y-2 text-sm">
+        <p><b>Name:</b> {formData.name}</p>
+        <p><b>Email:</b> {formData.email}</p>
+        <p><b>Mobile:</b> {formData.mobile}</p>
+        <p><b>Delivery:</b> {formData.delivery.street}, {formData.delivery.city}, {formData.delivery.district}, {formData.delivery.state}, {formData.delivery.pin}</p>
+        <p><b>Billing:</b> {formData.billing.street}, {formData.billing.city}, {formData.billing.district}, {formData.billing.state}, {formData.billing.pin}</p>
+      </div>
 
-      <button onClick={back} className="mr-2">Back</button>
+      <div className="border-t my-4"></div>
 
-      <button
-        onClick={placeOrder}
-        className="bg-green-600 text-white px-4 py-2 rounded"
-      >
-        Place Order
-      </button>
+      <h3 className="font-semibold mb-2">Items</h3>
+
+      {cart.map(item => (
+        <div key={item.id} className="flex justify-between text-sm mb-1">
+          <span>{item.title.slice(0, 20)}</span>
+          <span>${item.price}</span>
+        </div>
+      ))}
+
+      <div className="flex justify-between font-bold mt-3 text-lg">
+        <span>Total</span>
+        <span>${total}</span>
+      </div>
+
+      <div className="flex justify-between text-sm text-gray-600 mt-1">
+        <span>Wallet Balance</span>
+        <span>${wallet}</span>
+      </div>
+
+      <div className="flex justify-between mt-6">
+        <button
+          onClick={back}
+          className="px-4 py-2 border rounded text-white"
+        >
+          Back
+        </button>
+
+        
+      </div>
+
     </div>
   );
 };
