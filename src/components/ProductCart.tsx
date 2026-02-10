@@ -1,11 +1,13 @@
 import { useDispatch, useSelector } from "react-redux"
 import type { RootState } from "../app/store"
 import { addToCart, removeFromCart } from "../features/cart/cartSlice"
+import toast from "react-hot-toast"
+import type { Product } from "../features/products/productSlice"
 
 
 
 
-const ProductsCart = ({ product }) => {
+const ProductsCart = ({ product }:{product:Product}) => {
 
     const cart = useSelector((state: RootState) => state.cart)
     const dispatch = useDispatch()
@@ -14,8 +16,10 @@ const ProductsCart = ({ product }) => {
 
         if (cart.items.find(item => item.id == product.id)) {
             dispatch(removeFromCart(product))
+            toast.success("item removed from cart");
         } else {
             dispatch(addToCart(product))
+            toast.success("item added to cart");
         }
     }
 

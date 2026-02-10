@@ -4,7 +4,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 type Transaction={
-    type:"ADD" | "PAY",
+    type:"credit" | "debit",
     amount:number,
     date:string
 }
@@ -18,11 +18,11 @@ const walletSlice = createSlice({
   reducers: {
     addMoney: (state, action) => {
       state.balance += action.payload;
-      state.transactions.push({ type: "ADD", amount: action.payload,date:new Date().toLocaleString() });
+      state.transactions.push({ type: "credit", amount: action.payload,date:new Date().toLocaleString() });
     },
     deductMoney: (state, action) => {
       state.balance -= action.payload;
-      state.transactions.push({ type: "PAY", amount: action.payload,date:new Date().toLocaleString() });
+      state.transactions.push({ type: "debit", amount: action.payload,date:new Date().toLocaleString() });
     },
   },
 });

@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from "react-redux"
 import { fetchProducts, filerByCategory } from "./productSlice"
-import { use, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import type { AppDispatch, RootState } from "../../app/store"
-import { addToCart, removeFromCart } from "../cart/cartSlice"
 import ProductsCart from "../../components/ProductCart"
 
 
@@ -23,7 +22,7 @@ const ProductsPage = () => {
     }, [])
 
 
-    const categories = ["all", ...new Set(items.map(item => item.category))]
+    const categories = [...new Set(items.map(item => item.category))]
 
     const changeCategory = (e: React.ChangeEvent<HTMLInputElement>) => {
 
@@ -34,9 +33,17 @@ const ProductsPage = () => {
         } else {
             updatedCategories = filteredCategories.filter(cat => cat != e.target.value)
         }
+        console.log(updatedCategories,"up");
+        
+        if (updatedCategories.length == 0) {
+            setFilteredCategories(updatedCategories)
+            dispatch(filerByCategory("all"))
 
-        setFilteredCategories(updatedCategories)
-        dispatch(filerByCategory(updatedCategories))
+        }else{
+
+            setFilteredCategories(updatedCategories)
+            dispatch(filerByCategory(updatedCategories))
+        }
 
 
     }
@@ -48,14 +55,14 @@ const ProductsPage = () => {
 
 
 
-        if (status == "loading") {
-            return <p className="text-center text-gray-500 mt-10">Loading...</p>
-        }   else if (status == "failed") {   
-            return <p className="text-center text-gray-500 mt-10">Something went wrong.</p>   
-        }
+    if (status == "loading") {
+        return <p className="text-center text-gray-500 mt-10">Loading...</p>
+    } else if (status == "failed") {
+        return <p className="text-center text-gray-500 mt-10">Something went wrong.</p>
+    }
 
     return (
-      
+
 
         <>
 

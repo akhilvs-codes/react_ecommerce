@@ -9,15 +9,29 @@ export const fetchProducts=createAsyncThunk("products/fetchProducts",
         return res
     }
 )
+export  type Product={
+    id:number,
+    title:string,
+    price:number,
+    image:string,
+    category:string,
+    description:string,
+}
 
 
-const productsSlice=createSlice({
-    name:"products",
-    initialState:{
+export type Tproduct={
+    items:Product[],
+    filtered:Product[],
+    status:"idle" | "loading" | "succeeded" | "failed"
+}
+const initialState:Tproduct={
         items:[],
         filtered:[],
         status:"idle",
-    },
+    }
+const productsSlice=createSlice({
+    name:"products",
+    initialState,
     reducers:{
         filerByCategory:(state,action)=>{
             if(action.payload==="all"){
