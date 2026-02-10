@@ -6,7 +6,7 @@ const Step4Review = ({ formData, back }:{formData:FormData,back:()=>void}) => {
 
 
   const cart = useSelector((state: RootState) => state.cart.items);
-  const wallet = useSelector((state: RootState) => state.wallet.balance);
+  const wallet = useSelector((state: RootState) => state.wallet.balance.toFixed(2));
 
   const total = cart.reduce((sum, item) => sum + item.price, 0);
 
@@ -38,7 +38,7 @@ const Step4Review = ({ formData, back }:{formData:FormData,back:()=>void}) => {
 
       <div className="flex justify-between font-bold mt-3 text-lg">
         <span>Total</span>
-        <span>${total}</span>
+        <span>${total.toFixed(2)}</span>
       </div>
 
       <div className="flex justify-between text-sm text-gray-600 mt-1">
