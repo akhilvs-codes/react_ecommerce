@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux"
 import ProductsCart from "../../components/ProductCart";
+import { useNavigate, useRoutes } from "react-router-dom";
 
 
 
@@ -12,7 +13,7 @@ const CartPage = () => {
     0
   );
 
-  const router=useRouter()
+  const navigate=useNavigate()
   return (
     <>
 
@@ -49,7 +50,7 @@ const CartPage = () => {
             <span className="font-bold">${total.toFixed(2)}</span>
           </div>
 
-          <button onClick={()=>router.push("/checkout")} className="w-full bg-black text-white py-2 rounded">
+          <button onClick={()=>navigate("/checkout")} className="w-full bg-black text-white py-2 rounded">
             Proceed to Checkout
           </button>
         </div>
